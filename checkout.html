@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MonoWear Premium Checkout - xác nhận đơn hàng nhanh và chuyên nghiệp.">
+  <title>MonoWear Premium - Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner container">
+      <a class="brand" href="index.html">MonoWear</a>
+      <nav class="top-actions" aria-label="Điều hướng">
+        <a href="index.html#catalog">Sản phẩm</a>
+        <a href="branches.html">Chi nhánh</a>
+        <a href="checkout.html">Thanh toán</a>
+        <a class="pill-btn" href="checkout.html">Giỏ hàng <span id="cartCount">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero reveal">
+      <div>
+        <h1>Thanh toán đơn hàng</h1>
+        <p>Hoàn tất thông tin giao nhận, áp dụng mã ưu đãi và xác nhận đơn chỉ trong 1 phút.</p>
+      </div>
+      <a href="index.html#catalog" class="ghost-btn">Tiếp tục mua sắm</a>
+    </section>
+
+    <section class="checkout-steps reveal">
+      <div class="step-pill active">1. Giỏ hàng</div>
+      <div class="step-pill active">2. Thông tin nhận hàng</div>
+      <div class="step-pill">3. Xác nhận</div>
+    </section>
+
+    <section class="checkout-wrap">
+      <aside class="cart-panel reveal" id="cartPanel">
+        <div class="card-title-row">
+          <h2>Tóm tắt giỏ hàng</h2>
+          <button id="clearCart" class="text-btn" type="button">Xóa tất cả</button>
+        </div>
+
+        <div id="cartItems" class="cart-items"></div>
+
+        <div class="coupon-row">
+          <input id="couponInput" type="text" placeholder="Mã giảm giá (PREMIUM10, VIP150, FREESHIP)">
+          <button id="applyCoupon" class="ghost-btn" type="button">Áp dụng</button>
+        </div>
+
+        <div class="summary-row">
+          <span>Tạm tính</span>
+          <strong id="subtotal">0đ</strong>
+        </div>
+        <div class="summary-row">
+          <span>Giảm giá</span>
+          <strong id="discount">0đ</strong>
+        </div>
+        <div class="summary-row">
+          <span>Phí vận chuyển</span>
+          <strong id="shipping">0đ</strong>
+        </div>
+        <div class="summary-row total">
+          <span>Tổng thanh toán</span>
+          <strong id="total">0đ</strong>
+        </div>
+      </aside>
+
+      <section class="checkout-panel reveal">
+        <h2>Thông tin nhận hàng</h2>
+
+        <form id="checkoutForm" novalidate>
+          <label for="fullName">Họ và tên</label>
+          <input id="fullName" name="fullName" placeholder="Nguyễn Văn A" required>
+
+          <label for="phone">Số điện thoại</label>
+          <input id="phone" name="phone" placeholder="0xxxxxxxxx" required>
+
+          <label for="address">Địa chỉ nhận hàng</label>
+          <textarea id="address" name="address" rows="3" placeholder="Số nhà, đường, phường/xã, quận/huyện..." required></textarea>
+
+          <label for="delivery">Hình thức giao hàng</label>
+          <select id="delivery" name="delivery">
+            <option value="standard">Tiêu chuẩn (2-4 ngày)</option>
+            <option value="express">Hỏa tốc (trong ngày)</option>
+          </select>
+
+          <label for="payment">Phương thức thanh toán</label>
+          <select id="payment" name="payment">
+            <option value="COD">COD - Thanh toán khi nhận hàng</option>
+            <option value="BANK">Chuyển khoản ngân hàng</option>
+            <option value="MOMO">Ví MoMo</option>
+          </select>
+
+          <label for="note">Ghi chú đơn hàng</label>
+          <textarea id="note" name="note" rows="2" placeholder="Ví dụ: Giao giờ hành chính"></textarea>
+
+          <p id="estimate" class="rating">Dự kiến giao: --</p>
+
+          <button type="submit" class="primary-btn">Xác nhận đặt hàng</button>
+          <p id="checkoutMessage" class="message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+
+    <section class="history reveal">
+      <h2>Lịch sử đơn gần đây</h2>
+      <div id="orderHistory" class="history-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>MonoWear Premium - Hotline: 0123 456 789 - support@monowear.vn</p>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="checkout.js"></script>
+</body>
+</html>

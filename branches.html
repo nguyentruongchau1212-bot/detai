@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MonoWear Premium - thông tin hệ thống chi nhánh.">
+  <title>MonoWear Premium - Branches</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner container">
+      <a class="brand" href="index.html">MonoWear</a>
+      <nav class="top-actions" aria-label="Điều hướng">
+        <a href="index.html#catalog">Sản phẩm</a>
+        <a href="branches.html">Chi nhánh</a>
+        <a href="checkout.html">Thanh toán</a>
+        <a class="pill-btn" href="checkout.html">Giỏ hàng <span id="cartCount">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero reveal">
+      <div>
+        <h1>Hệ thống chi nhánh MonoWear</h1>
+        <p>Theo dõi thông tin vận hành, mức độ tải kho và chọn nhánh phù hợp để mua sắm nhanh hơn.</p>
+      </div>
+      <a class="ghost-btn" href="index.html#catalog">Về trang sản phẩm</a>
+    </section>
+
+    <section class="kpi-grid reveal">
+      <article class="kpi-item"><strong>03</strong><span>Chi nhánh hoạt động</span></article>
+      <article class="kpi-item"><strong>24h</strong><span>Thời gian xử lý đơn nội thành</span></article>
+      <article class="kpi-item"><strong>97%</strong><span>Tỷ lệ giao đúng hẹn</span></article>
+    </section>
+
+    <section class="page-tools reveal">
+      <input id="branchSearch" type="text" placeholder="Tìm theo thành phố hoặc địa chỉ...">
+      <select id="branchStatus">
+        <option value="all">Tất cả trạng thái</option>
+        <option value="normal">Hoạt động ổn định</option>
+        <option value="busy">Đang cao tải</option>
+      </select>
+    </section>
+
+    <section class="store-branches reveal" style="margin-top:14px;">
+      <h2>Danh sách chi nhánh</h2>
+      <div id="branchGrid" class="branch-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>MonoWear Premium - Hotline: 0123 456 789 - support@monowear.vn</p>
+  </footer>
+
+  <script src="branches.js"></script>
+</body>
+</html>

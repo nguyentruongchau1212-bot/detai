@@ -1,0 +1,266 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MonoWear Premium - cửa hàng thời trang đa chi nhánh với trải nghiệm mua sắm cao cấp.">
+  <title>MonoWear Premium Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner container">
+      <a class="brand" href="index.html">MonoWear</a>
+      <nav class="top-actions" aria-label="Điều hướng">
+        <a href="index.html#catalog">Sản phẩm</a>
+        <a href="branches.html">Chi nhánh</a>
+        <a href="checkout.html">Thanh toán</a>
+        <button id="wishlistToggle" class="pill-btn" type="button">Yêu thích <span id="wishlistCount">0</span></button>
+        <button id="cartToggle" class="pill-btn" type="button">Giỏ hàng <span id="cartCount">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container reveal">
+      <div class="hero-content">
+        <p class="hero-chip">Premium 2026 Collection</p>
+        <h1>Nền tảng bán quần áo cao cấp, tối ưu từ chọn mẫu tới đặt đơn</h1>
+        <p>
+          Tìm sản phẩm theo nhánh, lọc thông minh theo giá và độ phổ biến,
+          lưu yêu thích, so sánh nhanh và đặt hàng chỉ trong vài thao tác.
+        </p>
+        <div class="hero-stats">
+          <article>
+            <strong>3</strong>
+            <span>Chi nhánh vận hành</span>
+          </article>
+          <article>
+            <strong>9</strong>
+            <span>Dòng sản phẩm chủ lực</span>
+          </article>
+          <article>
+            <strong id="countdown">--:--:--</strong>
+            <span>Flash Sale còn lại</span>
+          </article>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img class="hero-model" src="assets/hero-real.svg" alt="Không gian cửa hàng MonoWear">
+        <div class="hero-ring"></div>
+      </div>
+    </section>
+
+    <section class="tools container reveal">
+      <div class="tool-group search-box">
+        <label for="searchInput">Tìm sản phẩm</label>
+        <input id="searchInput" type="text" placeholder="Ví dụ: áo polo, hoodie...">
+      </div>
+
+      <div class="tool-group">
+        <label for="sortSelect">Sắp xếp</label>
+        <select id="sortSelect">
+          <option value="popular">Phổ biến nhất</option>
+          <option value="rating">Đánh giá cao</option>
+          <option value="priceAsc">Giá tăng dần</option>
+          <option value="priceDesc">Giá giảm dần</option>
+        </select>
+      </div>
+
+      <div class="tool-group price-filter">
+        <label for="priceRange">Giá tối đa: <strong id="priceRangeValue">0đ</strong></label>
+        <input id="priceRange" type="range" min="99000" max="500000" step="10000" value="500000">
+      </div>
+
+      <button id="resetFilters" class="ghost-btn" type="button">Đặt lại bộ lọc</button>
+    </section>
+
+    <section id="catalog" class="catalog-wrap container">
+      <div class="section-head reveal">
+        <h2>Bộ lọc theo nhánh</h2>
+        <p>Chọn nhánh cửa hàng để xem danh mục phù hợp theo khu vực vận hành.</p>
+      </div>
+
+      <div id="branchFilters" class="branch-filters reveal" role="group" aria-label="Lọc theo nhánh"></div>
+
+      <div class="catalog-layout">
+        <section class="catalog-card reveal">
+          <div class="card-title-row">
+            <h2>Danh mục sản phẩm premium</h2>
+            <span id="resultCount"></span>
+          </div>
+          <div id="productGrid" class="product-grid"></div>
+        </section>
+
+        <aside class="detail-card reveal">
+          <div class="detail-top">
+            <span id="detailBadge" class="badge">Flash Sale</span>
+            <button id="addWishlist" class="icon-btn" type="button" aria-label="Thêm vào yêu thích">♡</button>
+          </div>
+
+          <h2 id="detailName">Tên sản phẩm</h2>
+          <p id="detailMeta" class="rating"></p>
+
+          <div id="mainImage" class="product-main" role="img" aria-label="Ảnh sản phẩm">
+            <img id="mainImageTag" class="product-main-img" src="assets/products/sp001-front.svg" alt="Ảnh sản phẩm">
+          </div>
+
+          <div class="thumbs" role="group" aria-label="Góc nhìn sản phẩm">
+            <button type="button" class="thumb active" data-view="front">Mặt trước</button>
+            <button type="button" class="thumb" data-view="back">Mặt sau</button>
+            <button type="button" class="thumb" data-view="detail">Chi tiết</button>
+          </div>
+
+          <div class="price-row">
+            <strong id="salePrice">0đ</strong>
+            <span id="originalPrice">0đ</span>
+            <small id="discountLabel">-0%</small>
+          </div>
+
+          <p id="detailDesc" class="description"></p>
+
+          <div class="detail-specs">
+            <p><strong>Chất liệu:</strong> <span id="detailMaterial"></span></p>
+            <p><strong>Form:</strong> <span id="detailFit"></span></p>
+            <p><strong>Tồn kho:</strong> <span id="detailStock"></span></p>
+            <div class="stock-bar"><span id="stockBarFill"></span></div>
+          </div>
+
+          <div class="choose-block">
+            <h3>Chọn màu</h3>
+            <div id="colorOptions" class="option-row"></div>
+          </div>
+
+          <div class="choose-block">
+            <h3>Chọn size</h3>
+            <div id="sizeOptions" class="option-row"></div>
+          </div>
+
+          <div class="buy-row">
+            <div class="qty-control">
+              <button id="qtyMinus" type="button" aria-label="Giảm số lượng">-</button>
+              <input id="qtyInput" type="number" min="1" max="10" value="1">
+              <button id="qtyPlus" type="button" aria-label="Tăng số lượng">+</button>
+            </div>
+            <button id="addToCart" type="button" class="primary-btn">Thêm vào giỏ</button>
+            <button id="toggleCompare" type="button" class="ghost-btn">So sánh</button>
+          </div>
+
+          <p id="message" class="message" role="status" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="compare-wrap container reveal">
+      <div class="card-title-row">
+        <h2>Bảng so sánh nhanh</h2>
+        <button id="clearCompare" class="text-btn" type="button">Xóa so sánh</button>
+      </div>
+      <div id="compareList" class="compare-list"></div>
+    </section>
+
+    <section class="recommend-wrap container reveal">
+      <div class="card-title-row">
+        <h2>Gợi ý dành cho bạn</h2>
+        <span>Dựa trên sản phẩm đang xem</span>
+      </div>
+      <div id="recommendList" class="recommend-list"></div>
+    </section>
+
+    <section class="checkout-wrap container">
+      <aside id="cartPanel" class="cart-panel reveal">
+        <div class="card-title-row">
+          <h2>Giỏ hàng của bạn</h2>
+          <button id="clearCart" type="button" class="text-btn">Xóa tất cả</button>
+        </div>
+
+        <div id="cartItems" class="cart-items"></div>
+
+        <div class="coupon-row">
+          <input id="couponInput" type="text" placeholder="Mã giảm giá (PREMIUM10, VIP150, FREESHIP)">
+          <button id="applyCoupon" class="ghost-btn" type="button">Áp dụng</button>
+        </div>
+
+        <div class="summary-row">
+          <span>Tạm tính</span>
+          <strong id="subtotal">0đ</strong>
+        </div>
+        <div class="summary-row">
+          <span>Giảm giá</span>
+          <strong id="discountValue">0đ</strong>
+        </div>
+        <div class="summary-row">
+          <span>Phí vận chuyển</span>
+          <strong id="shipping">0đ</strong>
+        </div>
+        <div class="summary-row total">
+          <span>Tổng thanh toán</span>
+          <strong id="total">0đ</strong>
+        </div>
+      </aside>
+
+      <section id="checkout" class="checkout-panel reveal">
+        <h2>Thông tin đặt hàng nhanh</h2>
+        <form id="checkoutForm" novalidate>
+          <label for="fullName">Họ và tên</label>
+          <input id="fullName" name="fullName" placeholder="Nguyễn Văn A" required>
+
+          <label for="phone">Số điện thoại</label>
+          <input id="phone" name="phone" placeholder="0xxxxxxxxx" required>
+
+          <label for="address">Địa chỉ nhận hàng</label>
+          <textarea id="address" name="address" rows="3" placeholder="Số nhà, đường, phường/xã, quận/huyện..." required></textarea>
+
+          <label for="payment">Phương thức thanh toán</label>
+          <select id="payment" name="payment">
+            <option value="COD">COD - Thanh toán khi nhận hàng</option>
+            <option value="BANK">Chuyển khoản ngân hàng</option>
+            <option value="MOMO">Ví MoMo</option>
+          </select>
+
+          <button type="submit" class="primary-btn">Xác nhận đặt hàng</button>
+          <p id="checkoutMessage" class="message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+
+    <section id="storeBranches" class="store-branches container reveal">
+      <h2>Chi nhánh cửa hàng</h2>
+      <div class="branch-grid">
+        <article class="branch-card">
+          <h3>TP.HCM - Flagship</h3>
+          <p>98 Nguyễn Trãi, Quận 1</p>
+          <small>08:00 - 22:00 | Giao nhanh nội thành</small>
+        </article>
+        <article class="branch-card">
+          <h3>Hà Nội - Premium Hub</h3>
+          <p>120 Cầu Giấy, Cầu Giấy</p>
+          <small>08:00 - 21:30 | Kho miền Bắc</small>
+        </article>
+        <article class="branch-card">
+          <h3>Đà Nẵng - Central Hub</h3>
+          <p>15 Lê Duẩn, Hải Châu</p>
+          <small>08:00 - 21:00 | Kho miền Trung</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="history container reveal">
+      <h2>Đơn hàng gần đây</h2>
+      <div id="orderHistory" class="history-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>MonoWear Premium - Hotline: 0123 456 789 - support@monowear.vn</p>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
